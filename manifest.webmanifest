@@ -1,0 +1,11 @@
+{
+  "name": "ATLAS 2.0 — Intelligence OCR",
+  "short_name": "ATLAS OCR",
+  "description": "Offline-first multilingual document OCR workspace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "icons": []
+}
