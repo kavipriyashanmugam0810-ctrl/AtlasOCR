@@ -6,6 +6,16 @@ const list = $('#fileList'), analyze = $('#analyzeButton');
 const MAX_BYTES = 20 * 1024 * 1024, MAX_PAGES = 10;
 let files = [], pages = [], lastResult = null, previewRun = 0;
 const allowedExt = /\.(pdf|png|jpe?g|webp)$/i;
+function updateOfflineStatus() {
+  const node = $('#offlineStatus');
+  if (!node) return;
+  node.textContent = navigator.onLine ? '● Online · local processing' : '● Offline · local processing';
+  node.style.color = navigator.onLine ? '#78dcb1' : '#f0c674';
+}
+window.addEventListener('online', updateOfflineStatus);
+window.addEventListener('offline', updateOfflineStatus);
+updateOfflineStatus();
+
 
 function toast(message) {
   const node = $('#toast'); node.textContent = message; node.classList.add('show');
