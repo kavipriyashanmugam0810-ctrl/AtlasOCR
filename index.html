@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ATLAS 2.0 multilingual document OCR workspace"><title>ATLAS 2.0 — Intelligence OCR</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="shell"><aside class="sidebar"><a class="brand" href="#top"><b>A</b><span><strong>ATLAS 2.0</strong><small>DOCUMENT INTELLIGENCE</small></span></a><p>WORKSPACE</p><a href="#upload">＋ New analysis</a><a href="#results">⌕ Results</a><a href="#privacy">◈ Privacy</a><div class="side-status">● Local processing mode</div></aside>
+<main id="top"><header><div><small>DOCUMENT WORKSPACE / OVERVIEW</small><h1>Document intelligence</h1></div><button id="themeToggle" class="secondary">◐ Theme</button></header>
+<section class="hero"><small>INTELLIGENCE OCR — ATLAS</small><h2>Understand documents.<br><span>Keep your data yours.</span></h2><p>Extract, classify and review information from documents using browser-based OCR.</p></section>
+<section class="stats"><article><small>DOCUMENTS LOADED</small><strong id="documentCount">0</strong></article><article><small>PAGES PROCESSED</small><strong id="pageCount">0</strong></article><article><small>OCR LANGUAGE</small><strong id="languageSummary">English</strong></article><article><small>DATA LOCATION</small><strong>This browser</strong></article></section>
+<section class="columns"><article class="panel" id="upload"><small>STEP 01</small><h3>Upload a document</h3>
+<div class="dropzone" id="dropZone"><b>↑</b><strong>Drop files here</strong><span>or choose a file from your device</span><button id="chooseFilesButton" type="button" class="secondary">Browse files</button><small>PDF, PNG, JPG, JPEG, WEBP · Up to 20 MB</small></div>
+<!-- Inline fallback listener is deliberately independent from app.js. -->
+<input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" multiple>
+<div id="fileList" class="file-list"><p>No documents selected yet.</p></div>
+<section id="previewPanel" hidden><h4>Document preview <small id="previewStatus"></small></h4><div id="previewContent" class="preview-content"></div></section>
+<label>OCR language<select id="languageSelect"><option value="eng">English</option><option value="msa">Malay</option><option value="tam">Tamil</option><option value="chi_sim">Chinese (Simplified)</option><option value="chi_tra">Chinese (Traditional)</option><option value="eng+msa">English + Malay</option><option value="eng+tam">English + Tamil</option></select></label>
+<label>Document profile<select id="profileSelect"><option value="auto">Automatic</option><option value="mykad">Malaysian MyKad / IC</option><option value="passport">Passport (MRZ)</option><option value="general">General document</option></select></label>
+<button id="analyzeButton" class="primary" disabled>✦ Analyse document</button><p class="hint">Files are processed in your browser. OCR libraries and language data load from CDNs.</p></article>
+<article class="panel"><small>STEP 02</small><h3>Analysis pipeline</h3><ul class="pipeline"><li>Document intake</li><li>Image preparation</li><li>Multilingual OCR</li><li>Classification & extraction</li><li>Review & validation</li></ul><p class="callout">ATLAS provides machine-assisted extraction, not proof of document authenticity. Verify important details against the original.</p></article></section>
+<section class="panel" id="results"><small>STEP 03</small><h3>Extraction results</h3><p id="resultStatus">WAITING FOR DOCUMENT</p><div id="resultsContent" hidden><div class="exports"><button id="copyTextButton" class="secondary">Copy text</button><button id="exportTxtButton" class="secondary">Export TXT</button><button id="exportJsonButton" class="secondary">Export JSON</button><button id="exportCsvButton" class="secondary">Export CSV</button></div><h4>Recognised text</h4><textarea id="ocrText" rows="15"></textarea><h4>Suggested fields</h4><div id="fieldsContainer"></div><div id="validationNotes"></div></div><p id="resultsPlaceholder">Upload a document and run analysis to view recognised text and suggested fields.</p></section>
+<section class="privacy" id="privacy"><strong>◈ Privacy-first by design</strong><p>ATLAS does not upload document contents to an application server. Avoid using real identity documents on shared devices or storing them in public repositories.</p></section>
+<footer>ATLAS 2.0 · INTELLIGENCE OCR</footer></main></div><div id="toast" role="status"></div>
+</body></html>
