@@ -222,7 +222,7 @@ analyze.addEventListener('click', async () => {
   try {
     if (!window.Tesseract) throw new Error('OCR engine did not load. Check internet and refresh.');
     const language = $('#languageSelect').value;
-    worker = await Tesseract.createWorker(language);
+    worker = await Tesseract.createWorker(language, 1, { cacheMethod: 'write' });
     const results = [];
     for (let i = 0; i < pages.length; i++) {
       toast(`Analysing page ${i+1} of ${pages.length}…`);
