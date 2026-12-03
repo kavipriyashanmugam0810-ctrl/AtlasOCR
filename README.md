@@ -1,16 +1,24 @@
-# ATLAS 2.0 — OCR accuracy improvement build
+# ATLAS 2.0 — Offline-first foundation
 
-This ZIP is a complete static browser project. It includes the upload interface, image/PDF preview, multilingual Tesseract OCR, three preprocessing passes (original, grayscale, thresholded), per-page best-pass selection, editable recognised text, suggested fields, and TXT/JSON/CSV exports.
+## What this update adds
+- Installable PWA manifest and a service worker for caching the same-origin application shell.
+- Online/offline status indicator in the workspace.
+- Tesseract.js language-data cache writing enabled, so language packs downloaded during an online OCR session can be reused by Tesseract's browser cache.
+- Documents continue to be processed in the browser; no document upload endpoint is used.
 
-## Run
-1. Extract the ZIP.
-2. Open the folder in VS Code.
-3. Start a local static server (for example, Live Server).
-4. Open the served `index.html`.
+## Important offline limitation
+This is an offline-ready foundation, not a claim that first launch or every OCR language works without internet. Open the hosted app while online, allow the service worker to install, and run OCR once for each language you need so the OCR engine and language data can be cached. Browser storage may be cleared by the user or the browser. PDF.js and Tesseract.js are currently loaded from CDNs, so their availability and caching still need an explicit offline verification pass.
 
-GitHub Pages: upload the contents of this folder to the root of a new repository, then enable Pages from `main` / root.
+## Next engineering milestones
+1. Self-host and pin PDF.js and Tesseract.js runtime assets.
+2. Add a language-pack manager with download status and storage checks.
+3. Evaluate ONNX-based multilingual OCR models locally; compare them with Tesseract using labelled test images.
+4. Add image deskewing, denoising and adaptive thresholding.
+5. Build dedicated MyKad and passport extractors with field-level validation and review.
+6. Measure character error rate, word error rate and exact-match field accuracy on a consented, redacted/synthetic test set.
 
-## Important accuracy note
-This version adds multi-pass preprocessing to improve OCR in some cases. It does **not** guarantee 85% accuracy. The displayed Tesseract confidence is an engine-level estimate, not field-level exact-match accuracy. The MyKad candidate score is a heuristic and is not a probability. An 85% target must be tested against a representative, consented, redacted/synthetic dataset and measured using exact-match rate per field and language.
+## Run locally
+Serve this folder over localhost (for example, VS Code Live Server). Service workers do not run reliably from file URLs.
 
-Do not upload real IC/passport images to a public GitHub repository. Do not use OCR output as proof of identity or document authenticity. Files are processed in the browser, but OCR libraries and language data are downloaded from CDNs; this is not fully offline.
+## Privacy and accuracy
+Do not commit real identity documents to a public repository. Do not treat OCR output or MRZ check digits as proof of identity or authenticity. The 85% target is a benchmark goal, not a measured result.
